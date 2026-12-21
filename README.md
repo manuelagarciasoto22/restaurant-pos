@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # restaurant-pos
 
 An Electron application with React and TypeScript
@@ -32,3 +33,6 @@ $ npm run build:mac
 # For Linux
 $ npm run build:linux
 ```
+=======
+# restaurant-pos
+>>>>>>> 7866ecdd0390d450ecdeb7b8b3f8ae7373f8e969
