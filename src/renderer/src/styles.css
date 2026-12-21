@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* Los Helechos palette. Later these can come from business_settings so each
+   restaurant gets its own colors without touching code. */
+@theme {
+  /* Sidebar, headers and main actions */
+  --color-brand: #104c3b;
+  --color-brand-dark: #0b3a2d;
+  --color-brand-soft: #e3ece6;
+  /* Screen background */
+  --color-cream: #f7f2e8;
+  --color-cream-dark: #ece4d4;
+  /* Charge, selection and priority actions */
+  --color-accent: #f9be38;
+  --color-accent-dark: #e8a817;
+  --color-accent-soft: #fdf0cf;
+  /* Available, completed, success */
+  --color-success: #247448;
+  --color-success-soft: #e2f0e7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-cream text-slate-900 antialiased select-none;
+}

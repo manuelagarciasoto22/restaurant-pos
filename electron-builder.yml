@@ -1,0 +1,61 @@
+# Windows installer for the POS. Build it with: npm run build:win
+# The result is dist/RestaurantPOS-<version>-setup.exe
+
+# Never change appId after the first installation in a restaurant: Windows uses it
+# to recognize updates of the same app.
+appId: com.restaurantpos.app
+productName: Restaurant POS
+copyright: Copyright © 2026 ${author}
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!docs/*'
+  - '!dist/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{vitest.config.mts,drizzle.config.ts}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  # SQLite: only the Windows x64 binary, not its C sources or other platforms.
+  - '!node_modules/better-sqlite3/{deps,src}/**'
+  - '!node_modules/better-sqlite3/prebuilds/{darwin,linux,linuxmusl}-*.node'
+  - '!node_modules/better-sqlite3/prebuilds/win32-arm64.node'
+# The .sql migrations must travel with the app: src/ is excluded above.
+extraResources:
+  - from: src/main/database/migrations
+    to: migrations
+asarUnpack:
+  - resources/**
+npmRebuild: false
+# Chromium translations: the app is in Spanish (English stays as fallback).
+electronLanguages:
+  - es
+  - es-419
+  - en-US
+
+win:
+  executableName: RestaurantPOS
+  target:
+    - target: nsis
+      arch: x64
+
+nsis:
+  artifactName: RestaurantPOS-${version}-setup.${ext}
+  # Assisted installer: shows the steps instead of installing silently.
+  oneClick: false
+  # Per-user install (AppData\Local\Programs): no administrator password needed.
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  # Uninstalling never deletes the restaurant's data or backups.
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - es_ES
+  language: '3082'
